@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "door-frame",
+  "title": "Door frame",
+  "description": "One adjustable pressed steel door frame for Blender, that wraps round a wall.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/door-frame",
+  "tags": [
+    "building",
+    "door",
+    "dorm",
+    "frame",
+    "metal",
+    "modern",
+    "office"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
