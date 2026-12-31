@@ -1,24 +1,60 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "door-frame",
   "title": "Door frame",
   "description": "One adjustable pressed steel door frame for Blender, that wraps round a wall.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/door-frame",
-  "tags": [
-    "building",
-    "door",
-    "dorm",
-    "frame",
-    "metal",
-    "modern",
-    "office"
-  ],
+  "tags": ["building", "door", "dorm", "frame", "metal", "modern", "office"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "frame-914", "name": "Frame 914", "offer": {"kind": "node_group", "name": "Door frame"}, "settings": {"Seed": 1}},
+    {
+      "id": "frame-762",
+      "name": "Frame 762",
+      "offer": {"kind": "node_group", "name": "Door frame"},
+      "settings": {"Seed": 2, "Door width": 0.762, "Door height": 2.032}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Door frame",
+        "kind": "node_group",
+        "file": "Door frame.blend",
+        "settings": [
+          {"name": "Door width", "type": "number", "unit": "m", "default": 0.914, "min": 0.4, "max": 2.5},
+          {"name": "Door height", "type": "number", "unit": "m", "default": 2.134, "min": 1.0, "max": 4.0},
+          {"name": "Wall thickness", "type": "number", "unit": "m", "default": 0.0925, "min": 0.06, "max": 0.5},
+          {"name": "Face width", "type": "number", "unit": "m", "default": 0.051, "min": 0.02, "max": 0.15},
+          {
+            "name": "Stop depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.047,
+            "min": 0.02,
+            "max": 0.1,
+            "description": "From the front of the frame to the stop the door shuts against"
+          },
+          {"name": "Gap", "type": "number", "unit": "m", "default": 0.003, "min": 0.0, "max": 0.02, "description": "Round the door"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Paint"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Door frame", "kind": "object", "file": "Door frame.blend"}
+    ]
   }
 }
